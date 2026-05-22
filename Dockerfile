@@ -3,7 +3,7 @@ FROM node:20-bullseye-slim AS frontend-builder
 WORKDIR /app
 
 # Copy root package files so frontend's file:.. dependency can resolve
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY frontend/package.json frontend/package-lock.json ./frontend/
 RUN npm install --prefix frontend
 RUN chmod +x /app/frontend/node_modules/.bin/vite
@@ -17,7 +17,7 @@ FROM node:20-bullseye-slim
 WORKDIR /app
 
 # Copy root package files so backend's file:.. dependency can resolve
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY backend/package.json backend/package-lock.json ./backend/
 RUN npm install --prefix backend
 
