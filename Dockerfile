@@ -1,17 +1,23 @@
 # Stage 1: Build the React frontend
-FROM node:20-alpine AS frontend-builder
-WORKDIR /app/frontend
-COPY frontend/package*.json ./
-RUN npm install
-COPY frontend/ ./
-RUN npm run build
-
-# Stage 2: Set up the Express backend & bundle everything
-FROM node:20-alpine
+FROM node:20-bullseye-slim AS frontend-builder
 WORKDIR /app
 
-# Copy backend dependencies and install them
-COPY backend/package*.json ./backend/
+# Copy root package files so frontend's file:.. dependency can resolve
+COPY package.json package-lock.json ./
+COPY frontend/package.json frontend/package-lock.json ./frontend/
+RUN npm install --prefix frontend
+
+# Copy frontend source and build
+COPY frontend/ ./frontend
+RUN npm run build --prefix frontend
+
+# Stage 2: Set up the Express backend & bundle everything
+FROM node:20-bullseye-slim
+WORKDIR /app
+
+# Copy root package files so backend's file:.. dependency can resolve
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/package-lock.json ./backend/
 RUN npm install --prefix backend
 
 # Copy backend source
