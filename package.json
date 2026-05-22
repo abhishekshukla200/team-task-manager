@@ -1,0 +1,17 @@
+{
+  "name": "taskflow-root",
+  "version": "1.0.0",
+  "description": "Root package for full-stack Team Task Manager",
+  "scripts": {
+    "install:backend": "npm install --prefix backend",
+    "install:frontend": "npm install --prefix frontend",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "prisma:push": "npm run prisma:push --prefix backend",
+    "prisma:generate": "npm run prisma:generate --prefix backend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "start": "node backend/src/index.js",
+    "build": "npm run build:frontend"
+  }
+}
